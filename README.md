@@ -1,56 +1,12 @@
-# mv-lab
+# Model validation of a VaR model and a PD model
 
-Model validation applied to two models from this portfolio: the VaR and expected-shortfall engine of
-[derivatives-risk-lab](https://github.com/narasimhamungi/derivatives-risk-lab) and the consumer-loan PD model of
-[credit-pricing-lab](https://github.com/narasimhamungi/credit-pricing-lab). Each model gets an inventory entry,
-tests run on a frozen, hashed copy of its outputs, findings graded by a published rubric, and a conclusion.
+Model validation applied to two models from this portfolio: the options-book VaR and expected-shortfall engine of [derivatives-risk-lab](https://github.com/narasimhamungi/derivatives-risk-lab) and the consumer-loan PD model of [credit-pricing-lab](https://github.com/narasimhamungi/credit-pricing-lab). Each model gets an inventory entry, tests run on a frozen, hashed copy of its outputs, findings graded by a written rubric, and a conclusion.
 
-## Problem
+A model can pass its developer's headline test and still fail the use it is put to. A VaR model can have the right number of breaks overall and still miss them all in the same fortnight; a PD model can rank borrowers well and still under-price a grade the year after it was fitted. The tests here look for those failures. The framing follows PRA SS1/23, with one stated departure: the same person built the models and validated them.
 
-A model that passes its developer's own headline test can still fail the use it is put to. A VaR model can
-have the right number of exceptions overall and still miss every one of them in the same fortnight; a PD
-model can rank borrowers well and still price every grade too low the year after it was fitted.
+[![One-page overview](docs/overview.png)](docs/overview.pdf)
 
-## Why it matters
-
-Second-line validation exists to find those failures before a limit, a price or a capital number depends on
-them. The PRA's supervisory statement SS1/23 on model risk management for banks sets the frame: an inventory
-with tiering, validation independent of development, and findings with remediation.
-
-## What was built
-
-| Part | What it does |
-|---|---|
-| Inventory (`inventory/models.yml`) | One entry per model: use, tier, methodology, inputs, outputs, limitations, validation scope |
-| Snapshots (`snapshot.py`) | Frozen copies of model outputs with a SHA-256 manifest; validation refuses changed bytes |
-| VaR coverage (`coverage.py`) | Kupiec proportion of failures, Christoffersen independence, conditional coverage, Basel traffic light over 250-day windows |
-| ES backtests (`es_tests.py`) | Acerbi-Szekely Z2 with its yellow and red thresholds; exceedance residuals with a bootstrap test |
-| PD tests (`pd_tests.py`) | AUC with a bootstrap interval, Jeffreys test by grade, Hosmer-Lemeshow, Spiegelhalter, PSI |
-| Findings and reports (`findings.py`, `report.py`) | Severity from the rubric in `docs/rubric.md`; one Markdown report per model with its conclusion |
-| Demo (`mvlab demo`) | Invented inputs with planted defects (a VaR 25% too low, a VaR that ignores regimes, a PD that drifts out of time); the tests must find each one |
-| Commentary (`commentary.py`) | Grounded narrative, not an LLM call: a fact map built from the computed results and findings, templates that only format and concatenate those values, and a mechanical check that every number in the rendered text traces back to the fact map |
-
-## Data and tools
-
-Python, pandas, NumPy, SciPy. Inputs are the models' own output files: `var_backtest_daily.csv` from
-derivatives-risk-lab (committed here as the snapshot, 13,728 rows: four methods, two levels, 1,716 days from
-2019-12-31 to 2026-10-28) and loan-level scores from `creditlab run --export-scores` (kept out of git; only
-aggregates are written).
-
-## Methodology
-
-**Independence.** The validator is also the developer. The code enforces what it can: no module imports a
-model repository's package (a test parses every import), and every test reads a hashed snapshot of outputs,
-not the model's code or configuration. The grade scale for PD calibration is set in mv-lab's own configuration.
-Every report says that this is self-validation.
-
-**Coverage at 99%, ES at 97.5%.** The levels the Basel framework uses for backtesting VaR and for ES.
-Exceptions are recomputed from loss and VaR rather than taken from the model's flag.
-
-**Statistical and economic significance.** Every calibration finding needs a gap above 10% of the PD as well
-as a p-value, because with hundreds of thousands of loans goodness-of-fit tests reject gaps no lender would act on.
-
-## Key findings
+## What it found
 
 On derivatives-risk-lab's daily backtest (`outputs/var_validation.md`):
 
@@ -83,26 +39,44 @@ On the invented inputs (`mvlab demo`), each planted defect is found: the VaR 25%
 (red) and the traffic light; the VaR that ignores regimes fails independence; the PD that drifts out of time
 fails the Jeffreys test in every grade; the well-specified VaR raises no finding.
 
-A grounded narrative version of the findings above -- rendered from a fact map, not an LLM call, with every
-number checked against that fact map before the file is written -- is at `outputs/commentary.md`
+A grounded narrative version of the findings above (rendered from a fact map, not an LLM call, with every
+number checked against that fact map before the file is written) is at `outputs/commentary.md`
 (`mvlab commentary`).
 
-## Insight demonstrated
+## What is in it
 
-- A coverage test answers "how many", not "when". Clustering is the failure that matters for a limit framework,
-  and only an independence test sees it.
-- Z2 and exception-day residuals measure different things: Z2 averages over all days, so a model can be green on
-  Z2 while each tail loss it does catch is a fifth larger than forecast.
-- Validation is only as independent as its inputs: frozen, hashed outputs and no shared code are the parts of
-  independence a single author can still enforce.
+| Part | What it does |
+|---|---|
+| Inventory (`inventory/models.yml`) | One entry per model: use, tier, methodology, inputs, outputs, limitations, validation scope |
+| Snapshots (`snapshot.py`) | Frozen copies of model outputs with a SHA-256 manifest; validation refuses changed bytes |
+| VaR coverage (`coverage.py`) | Kupiec proportion of failures, Christoffersen independence, conditional coverage, Basel traffic light over 250-day windows |
+| ES backtests (`es_tests.py`) | Acerbi-Szekely Z2 with its yellow and red thresholds; exceedance residuals with a bootstrap test |
+| PD tests (`pd_tests.py`) | AUC with a bootstrap interval, Jeffreys test by grade, Hosmer-Lemeshow, Spiegelhalter, PSI |
+| Findings and reports (`findings.py`, `report.py`) | Severity from the rubric in `docs/rubric.md`; one Markdown report per model with its conclusion |
+| Demo (`mvlab demo`) | Invented inputs with planted defects (a VaR 25% too low, a VaR that ignores regimes, a PD that drifts out of time); the tests must find each one |
+| Commentary (`commentary.py`) | Grounded narrative, not an LLM call: a fact map built from the computed results and findings, templates that only format and concatenate those values, and a mechanical check that every number in the rendered text traces back to the fact map |
 
-## Employer takeaway
+## Data and tools
 
-For model validation and model risk roles: the standard VaR, ES and PD test batteries implemented from the
-papers, applied to real model outputs, with findings graded by a written rubric and conclusions a model owner
-could act on.
+Python, pandas, NumPy, SciPy. Inputs are the models' own output files: `var_backtest_daily.csv` from
+derivatives-risk-lab (committed here as the snapshot, 13,728 rows: four methods, two levels, 1,716 days from
+2019-12-31 to 2026-10-28) and loan-level scores from `creditlab run --export-scores` (kept out of git; only
+aggregates are written).
 
-## Quick start
+## How it works
+
+**Independence.** The validator is also the developer. The code enforces what it can: no module imports a
+model repository's package (a test parses every import), and every test reads a hashed snapshot of outputs,
+not the model's code or configuration. The grade scale for PD calibration is set in mv-lab's own configuration.
+Every report says that this is self-validation.
+
+**Coverage at 99%, ES at 97.5%.** The levels the Basel framework uses for backtesting VaR and for ES.
+Exceptions are recomputed from loss and VaR rather than taken from the model's flag.
+
+**Statistical and economic significance.** Every calibration finding needs a gap above 10% of the PD as well
+as a p-value, because with hundreds of thousands of loans goodness-of-fit tests reject gaps no lender would act on.
+
+## Run it
 
 ```bash
 python -m venv .venv && . .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -113,10 +87,11 @@ mvlab validate var                                  # the committed VaR snapshot
 # PD: export loan-level scores from credit-pricing-lab, snapshot them, validate
 mvlab snapshot pd ../credit-pricing-lab/data/exports/pd_scores.parquet --ref "credit-pricing-lab, <date>"
 mvlab validate pd                                   # -> outputs/pd_validation.md
+python scripts/build_overview.py                    # the one-page overview in docs/
 mvlab commentary                                    # -> outputs/commentary.md
 ```
 
-## Repository layout
+## Layout
 
 ```
 inventory/models.yml   model inventory (SS1/23 Principle 1 fields)
