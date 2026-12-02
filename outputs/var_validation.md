@@ -1,6 +1,6 @@
 # Validation report: VAR-OPT-01, Options book VaR and ES (historical simulation and delta-normal)
 
-Model repository: https://github.com/narasimhamungi/derivatives-risk-lab. Use: Daily 99% VaR and 97.5% ES for an illustrative equity options book; limit monitoring. Tier 2.
+Model repository: https://github.com/narasimhamungi/options-pricing-hedging. Use: Daily 99% VaR and 97.5% ES for an illustrative equity options book; limit monitoring. Tier 2.
 
 Validated on a frozen snapshot: `var_backtest_daily.csv`, SHA-256 `1ab293e30547170c...`, taken 2026-11-02T00:44:45+00:00 (model reference: derivatives-risk-lab, untagged; outputs of the 2026-11-01 run).
 

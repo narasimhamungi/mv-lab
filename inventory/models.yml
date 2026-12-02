@@ -4,7 +4,7 @@
 models:
   - model_id: VAR-OPT-01
     name: Options book VaR and ES (historical simulation and delta-normal)
-    repository: https://github.com/narasimhamungi/derivatives-risk-lab
+    repository: https://github.com/narasimhamungi/options-pricing-hedging
     version: "untagged; validated on the snapshot hash in data/snapshots/var/manifest.json"
     owner: Narasimha Mungi (also the validator; see Independence)
     use: Daily 99% VaR and 97.5% ES for an illustrative equity options book; limit monitoring
@@ -20,7 +20,7 @@ models:
     validation_scope: Coverage (Kupiec, Christoffersen, traffic light) and ES (Z2, exceedance residuals)
   - model_id: PD-CONS-01
     name: Consumer loan 12-month PD (gradient boosting champion, WoE scorecard challenger)
-    repository: https://github.com/narasimhamungi/credit-pricing-lab
+    repository: https://github.com/narasimhamungi/consumer-loan-pd-pricing
     version: "untagged; validated on the snapshot hash in data/snapshots/pd/manifest.json"
     owner: Narasimha Mungi (also the validator; see Independence)
     use: Risk-based pricing and approval of unsecured consumer loans (illustrative lender)

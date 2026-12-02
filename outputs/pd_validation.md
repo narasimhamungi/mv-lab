@@ -1,6 +1,6 @@
 # Validation report: PD-CONS-01, Consumer loan 12-month PD (gradient boosting champion, WoE scorecard challenger)
 
-Model repository: https://github.com/narasimhamungi/credit-pricing-lab. Use: Risk-based pricing and approval of unsecured consumer loans (illustrative lender). Tier 1.
+Model repository: https://github.com/narasimhamungi/consumer-loan-pd-pricing. Use: Risk-based pricing and approval of unsecured consumer loans (illustrative lender). Tier 1.
 
 Validated on a frozen snapshot: `pd_scores.parquet`, SHA-256 `8cb35e2f343b13a0...`, taken 2026-11-02T00:59:59+00:00 (model reference: credit-pricing-lab, 2026-11-02 run).
 

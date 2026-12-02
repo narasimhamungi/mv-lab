@@ -1,6 +1,6 @@
 # Model validation of a VaR model and a PD model
 
-Model validation applied to two models from this portfolio: the options-book VaR and expected-shortfall engine of [derivatives-risk-lab](https://github.com/narasimhamungi/derivatives-risk-lab) and the consumer-loan PD model of [credit-pricing-lab](https://github.com/narasimhamungi/credit-pricing-lab). Each model gets an inventory entry, tests run on a frozen, hashed copy of its outputs, findings graded by a written rubric, and a conclusion.
+Model validation applied to two models from this portfolio: the options-book VaR and expected-shortfall engine of [options-pricing-hedging](https://github.com/narasimhamungi/options-pricing-hedging) and the consumer-loan PD model of [consumer-loan-pd-pricing](https://github.com/narasimhamungi/consumer-loan-pd-pricing). Each model gets an inventory entry, tests run on a frozen, hashed copy of its outputs, findings graded by a written rubric, and a conclusion.
 
 A model can pass its developer's headline test and still fail the use it is put to. A VaR model can have the right number of breaks overall and still miss them all in the same fortnight; a PD model can rank borrowers well and still under-price a grade the year after it was fitted. The tests here look for those failures. The framing follows PRA SS1/23, with one stated departure: the same person built the models and validated them.
 
